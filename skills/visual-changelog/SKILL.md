@@ -4,7 +4,7 @@ version: 1.0.0
 description: >
   Turn a React app's release notes into an animated "What's new": every new feature gets a short
   looping faux-UI scene of itself (built with the stageshow skill), shown in an in-app What's new
-  window week by week, on a masonry summary page, and as a GIF to post in Slack. Use when
+  window week by week, on a summary page of soft tiles, and as a GIF to post in Slack. Use when
   someone wants a visual or animated changelog, release notes people can see, a "what's new"
   window, animations or mock-ups of new features, a release summary or bento to share, a GIF of the
   release for Slack, or runs /visual-changelog — and each release after that
@@ -17,7 +17,7 @@ Every user-facing change gets a small changelog note. Every note that announces 
 can see gets a **scene**: a 10 to 14 second loop of that feature in a faux version of the product,
 made with Benji Taylor's [stageshow](https://github.com/benjitaylor/skills) skill, which ships
 inside this one in `stageshow/` (MIT; see `stageshow/BUNDLED.md`). The app shows the scenes in its
-What's new window; a summary page lays the newest week out as a masonry; a script records that
+What's new window; a summary page lays the newest week out in soft tiles; a script records that
 page as a GIF for Slack.
 
 Once per machine: `npm install` in this skill's `stageshow/` folder (its film script drives the
@@ -60,8 +60,9 @@ Copy from `templates/` and adapt; never paste a template unread.
    app; `app-window.tsx` is the product's frame (restyle its rail, title bar and page bar to the
    real app); `example/` is a complete scene to copy.
 6. **The summary page.** `templates/release-bento.tsx`, on a dev-only route or query
-   (`?release-bento`): the newest week's scenes as a masonry of columns, each tile its scene, title
-   and note. `?release-bento&scene=<id>`
+   (`?release-bento`): a centered heading, then rows alternating two wide tiles (words on top, the
+   scene fading out at the foot) and three tiles (scene, then words), soft grey with no borders, the
+   feature's name in bold running into its description. `?release-bento&scene=<id>`
    shows one scene alone, for filming. In the app's entry, before rendering, add
    `if (isReleaseBento && params.has('record')) installVirtualClock({ fps: Number(params.get('record')) || 12 })`
    (from the kit's `clock`), which the GIF script needs.
