@@ -48,24 +48,23 @@ emotion, what's missing, what's assumed, how it looks, how it feels), reframe th
 (add/remove a constraint, invert it), synthesize concrete problem→fix pairs, and confirm before
 implementing. Skips itself when the instruction is already specific (*"change font to 14px"*).
 
-### `animated-whats-new`
+### `visual-changelog`
 
-Turns a React app's release notes into an animated **What's new**: each new feature gets a short
-looping mock-up of itself, built with Benji Taylor's
-[stageshow](https://github.com/benjitaylor/skills) skill, shown week by week in an in-app What's
-new window, on a golden-ratio summary page, and as a GIF to post in Slack. Run it once to set the
-project up, with every PR that adds a visible feature, and as `/animated-whats-new release` before a
-release, where it finds the features without a scene and builds them with helper agents.
+Turns a React app's release notes into a visual changelog: each new feature gets a short looping
+mock-up of itself, shown week by week in an in-app What's new window, on a masonry summary page,
+and as a GIF to post in Slack. Run it once to set a project up, with every PR that adds a visible
+feature, and as `/visual-changelog release` before a release, where it finds the features without
+a scene and builds them with helper agents.
 
-Install it next to stageshow, which it needs:
+It bundles Benji Taylor's [stageshow](https://github.com/benjitaylor/skills) skill (MIT), which
+draws the mock-ups, so one install brings both:
 
 ```sh
-npx skills add joydeeproni/skills --skill animated-whats-new
-npx skills add benjitaylor/skills --skill stageshow
+npx skills add joydeeproni/skills --skill visual-changelog
 ```
 
-Then run `npm install` once in the stageshow skill's folder. Filming uses Google Chrome and the GIF
-uses `ffmpeg`.
+Then run `npm install` once in the skill's `stageshow/` folder. Filming uses Google Chrome and the
+GIF uses `ffmpeg` (`brew install ffmpeg`).
 
 ### `ux-case-study`
 
