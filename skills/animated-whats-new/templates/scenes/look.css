@@ -1,0 +1,45 @@
+/* The product's dark design tokens (shadcn names) mapped onto the stageshow ones. Every scene's Stage carries `app-scene dark`,
+   so the scenes stay dark inside a light app and one change here restyles them all. */
+.app-scene .ss-stage {
+  --ss-canvas: var(--background);
+  --ss-surface: var(--card);
+  --ss-chrome: var(--card);
+  --ss-raised: var(--muted);
+  --ss-fill: var(--muted);
+  --ss-well: #1c1c1c;
+  --ss-line: var(--border);
+  --ss-line-faint: rgba(255, 255, 255, 0.04);
+  --ss-text-strong: var(--foreground);
+  --ss-text: var(--muted-foreground);
+  --ss-text-faint: #737373;
+  --ss-icon: var(--muted-foreground);
+  --ss-icon-faint: #525252;
+  --ss-accent: var(--primary);
+  --ss-accent-soft: rgba(255, 255, 255, 0.1);
+  --ss-accent-text: var(--foreground);
+  --ss-success: var(--success);
+  --ss-warning: var(--warning);
+  --ss-font: var(--font-sans);
+  --ss-radius-sm: 6px;
+  --ss-radius-md: 8px;
+  --ss-radius-lg: 10px;
+  --ss-radius-window: 12px;
+  --ss-control: 32px;
+  --ss-row: 28px;
+
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--ss-well);
+  color: var(--ss-text);
+  font-family: var(--ss-font);
+}
+
+/* A primary button in the product's own colors. */
+.app-scene .ss-button[data-variant="primary"] {
+  color: var(--primary-foreground);
+}
+
+/* One illustration color the product uses for handles or highlights. */
+.app-scene {
+  --app-handle: #f5c518;
+}

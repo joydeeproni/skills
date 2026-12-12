@@ -1,0 +1,135 @@
+.nb3 {
+  & .nb3-window {
+    top: 24px;
+    left: 24px;
+    width: 470px;
+    height: 340px;
+  }
+
+  & .nb3-feed {
+    display: grid;
+    grid-template-columns: repeat(3, 96px);
+    gap: 8px;
+    padding-top: 4px;
+  }
+
+  & .nb3-tile {
+    height: 72px;
+    border-radius: var(--ss-radius-md);
+    background: linear-gradient(160deg, #3a3326, #1f1c17);
+  }
+
+  & .nb3-tile:nth-child(2) {
+    background: linear-gradient(160deg, #2a3138, #191d21);
+  }
+
+  & .nb3-tile:nth-child(3) {
+    background: linear-gradient(160deg, #3a2c2a, #1f1817);
+  }
+
+  & .nb3-composer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 296px;
+    margin-top: 18px;
+    padding: 12px;
+    border: 1px solid var(--ss-line);
+    border-radius: 14px;
+    background: var(--ss-surface);
+    transition: opacity 0.35s ease;
+  }
+
+  & .nb3-composer[data-hidden] {
+    opacity: 0;
+  }
+
+  & .nb3-chips > * {
+    will-change: transform;
+  }
+
+  & .nb3-prompt {
+    color: var(--ss-text-strong);
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  & .nb3-chips {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  & .nb3-chip {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+    padding: 0 8px;
+    border-radius: var(--ss-radius-pill);
+    background: var(--ss-raised);
+    color: var(--ss-text-strong);
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  & .nb3-chip[data-hover],
+  & .nb3-chip[data-open] {
+    background: #333;
+  }
+
+  & .nb3-send {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin-left: auto;
+    border-radius: 50%;
+    background: var(--ss-accent);
+    color: #171717;
+  }
+
+  & .nb3-menu {
+    position: absolute;
+    top: 18px;
+    left: 108px;
+    width: 188px;
+    padding: 4px;
+    border-radius: var(--ss-radius-lg);
+    --ss-popover-bg: var(--ss-raised);
+  }
+
+  & .nb3-menu-head {
+    padding: 6px 8px 4px;
+    color: var(--ss-text-faint);
+    font-size: 10px;
+    font-weight: 500;
+  }
+
+  & .nb3-item {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 6px;
+    color: var(--ss-text-strong);
+    font-size: 11px;
+  }
+
+  & .nb3-note {
+    color: var(--ss-text-faint);
+  }
+
+  & .nb3-check {
+    margin-left: auto;
+  }
+
+  & .nb3-rest {
+    position: absolute;
+    top: 258px;
+    left: 330px;
+    width: 1px;
+    height: 1px;
+  }
+}

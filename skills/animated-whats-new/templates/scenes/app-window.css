@@ -1,0 +1,87 @@
+.app-scene {
+  & .app-window {
+    position: absolute;
+    background: var(--ss-canvas);
+    box-shadow: var(--ss-shadow-hero);
+  }
+
+  & .app-window .ss-window__body {
+    display: flex;
+    background: var(--ss-canvas);
+  }
+
+  & .app-window__app {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+  }
+
+  & .app-window__rail {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: 40px;
+    padding-top: 12px;
+    border-right: 1px solid var(--ss-line);
+    background: var(--ss-surface);
+  }
+
+  & .app-window__rail-item {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--ss-radius-md);
+    color: var(--ss-icon-faint);
+  }
+
+  & .app-window__rail-item[data-on] {
+    background: var(--ss-raised);
+    color: var(--ss-text-strong);
+  }
+
+  & .app-window__page {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  & .app-window__top {
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: 36px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--ss-line);
+    color: var(--ss-text-strong);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  & .app-window__bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    height: 40px;
+    padding: 0 16px;
+  }
+
+  & .app-window__bar-start,
+  & .app-window__bar-end {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  & .app-window__content {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    padding: 0 16px 16px;
+  }
+}

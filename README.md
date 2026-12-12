@@ -48,6 +48,25 @@ emotion, what's missing, what's assumed, how it looks, how it feels), reframe th
 (add/remove a constraint, invert it), synthesize concrete problem→fix pairs, and confirm before
 implementing. Skips itself when the instruction is already specific (*"change font to 14px"*).
 
+### `animated-whats-new`
+
+Turns a React app's release notes into an animated **What's new**: each new feature gets a short
+looping mock-up of itself, built with Benji Taylor's
+[stageshow](https://github.com/benjitaylor/skills) skill, shown week by week in an in-app What's
+new window, on a golden-ratio summary page, and as a GIF to post in Slack. Run it once to set the
+project up, with every PR that adds a visible feature, and as `/animated-whats-new release` before a
+release, where it finds the features without a scene and builds them with helper agents.
+
+Install it next to stageshow, which it needs:
+
+```sh
+npx skills add joydeeproni/skills --skill animated-whats-new
+npx skills add benjitaylor/skills --skill stageshow
+```
+
+Then run `npm install` once in the stageshow skill's folder. Filming uses Google Chrome and the GIF
+uses `ffmpeg`.
+
 ### `ux-case-study`
 
 Grows a single long-form, editorial **UX case study** in Notion from a repo's commit history.
