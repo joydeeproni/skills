@@ -1,6 +1,7 @@
 /* Read more morphs a tile: the group eases between the two sizes, and both snapshots keep their
    own scale pinned top left, so the text never stretches while the tile grows. */
 .feature-tile {
+  /* biome-ignore lint/correctness/noUnknownProperty: newer than Biome's property list */
   view-transition-class: feature-tile;
 }
 
