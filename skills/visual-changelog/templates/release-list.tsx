@@ -1,4 +1,4 @@
-import { HighlightCard } from './highlight-preview';
+import { FeatureTileGrid } from './feature-tiles';
 import { RELEASES } from './highlights';
 import type { ItemType, Release } from './releases';
 
@@ -38,11 +38,11 @@ export default function ReleaseList() {
         <section key={release.key} className="flex flex-col gap-3">
           <h3 className="text-sm font-semibold">{release.title}</h3>
           {release.highlights.length ? (
-            <div className="grid gap-3 md:grid-cols-2">
-              {release.highlights.map((highlight) => (
-                <HighlightCard key={highlight.key} highlight={highlight} />
-              ))}
-            </div>
+            <FeatureTileGrid
+              highlights={release.highlights}
+              pattern={[1, 2]}
+              tileClassName="h-[380px]"
+            />
           ) : null}
           <ReleaseItems items={release.items} />
         </section>

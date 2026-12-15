@@ -1,10 +1,10 @@
 ---
 name: visual-changelog
-version: 1.0.0
+version: 1.1.0
 description: >
   Turn a React app's release notes into an animated "What's new": every new feature gets a short
   looping faux-UI scene of itself (built with the stageshow skill), shown in an in-app What's new
-  window week by week, on a summary page of soft tiles, and as a GIF to post in Slack. Use when
+  window week by week, in a carousel that announces new features, on a summary page, and as a GIF to post in Slack. Use when
   someone wants a visual or animated changelog, release notes people can see, a "what's new"
   window, animations or mock-ups of new features, a release summary or bento to share, a GIF of the
   release for Slack, or runs /visual-changelog — and each release after that
@@ -52,25 +52,36 @@ Copy from `templates/` and adapt; never paste a template unread.
    developer notes never ship. Register it in `vite.config.ts` and the Vitest config, and copy the
    `.d.ts`.
 4. **Grouping and the window.** `templates/releases.ts` turns notes into weeks (newest first) and a
-   highlight per note with a `demo`; `release-list.tsx` renders a week's scenes above its New /
-   Improved / Fixed lists; `highlight-preview.tsx` is the card. Load the list lazily from the
-   What's new dialog (`lazy(() => import(...))` inside a `Suspense`) and put it in a scroll area.
-5. **Scenes.** `templates/scenes/`: `index.ts` finds every `scenes/<id>/index.tsx` by its folder
+   highlight per note with a `demo`. `feature-tiles.tsx` is the card every surface shares: a soft
+   grey tile, no border, the feature's name in bold running into its description, and
+   `FeatureTileGrid` lays tiles in rows that alternate a smaller and a larger count, words on top
+   (scene fading out at the foot) in the rows with fewer tiles. `release-list.tsx` renders each
+   week's tiles (rows of one and two) above its New / Improved / Fixed lists. Load the list lazily
+   from the What's new dialog (`lazy(() => import(...))` inside a `Suspense`), in a scroll area.
+   The templates import shadcn parts from `@/components/ui` and icons from `lucide-react`: point
+   them at the project's own.
+5. **Announce new features.** `whats-new-announcer.tsx` goes in the app shell next to the What's
+   new dialog (`<WhatsNewAnnouncer onOpenChangelog={…} />`). On load it compares the newest note
+   with a scene (`virtual:whats-new-latest`, served by the same Vite plugin) with the date the person
+   last saw (`whats-new-seen.ts`, localStorage), and if there is something newer it opens a modal
+   carousel (`whats-new-carousel.tsx`, lazy): one feature tile per slide, dots, previous / Next,
+   arrow keys, "See all changes" opening the dialog and "Got it" on the last slide, which records
+   the date. A first visit records the date without showing anything, so new users and test
+   renders are not greeted with old news. Rename the storage key to the product's.
+6. **Scenes.** `templates/scenes/`: `index.ts` finds every `scenes/<id>/index.tsx` by its folder
    name; `look.css` maps the product's tokens onto stageshow's and keeps scenes dark in a light
    app; `app-window.tsx` is the product's frame (restyle its rail, title bar and page bar to the
    real app); `example/` is a complete scene to copy.
-6. **The summary page.** `templates/release-bento.tsx`, on a dev-only route or query
-   (`?release-bento`): a centered heading, then rows alternating two wide tiles (words on top, the
-   scene fading out at the foot) and three tiles (scene, then words), soft grey with no borders, the
-   feature's name in bold running into its description. `?release-bento&scene=<id>`
+7. **The summary page.** `templates/release-bento.tsx`, on a dev-only route or query
+   (`?release-bento`): a centered heading over `FeatureTileGrid` in rows of two and three. `?release-bento&scene=<id>`
    shows one scene alone, for filming. In the app's entry, before rendering, add
    `if (isReleaseBento && params.has('record')) installVirtualClock({ fps: Number(params.get('record')) || 12 })`
    (from the kit's `clock`), which the GIF script needs.
-7. **CI.** Run `scripts/check-fragment-demos.mjs` on the notes a PR adds: a note with a `feature`
+8. **CI.** Run `scripts/check-fragment-demos.mjs` on the notes a PR adds: a note with a `feature`
    item must say `"demo": "<scene id>"` or `"demo": false`. Add a test that every named `demo`
    exists in `SCENES` and that each scene renders (stub `ResizeObserver` and `IntersectionObserver`
    in jsdom).
-8. **Write it down** in the project's agent instructions: notes and scenes are made with this skill.
+9. **Write it down** in the project's agent instructions: notes and scenes are made with this skill.
 
 ## One change
 

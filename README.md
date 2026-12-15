@@ -51,7 +51,8 @@ implementing. Skips itself when the instruction is already specific (*"change fo
 ### `visual-changelog`
 
 Turns a React app's release notes into a visual changelog: each new feature gets a short looping
-mock-up of itself, shown week by week in an in-app What's new window, on a summary page of soft tiles,
+mock-up of itself, shown week by week in an in-app What's new window, announced in a carousel when
+someone opens the app after an update, on a summary page of soft tiles,
 and as a GIF to post in Slack. Run it once to set a project up, with every PR that adds a visible
 feature, and as `/visual-changelog release` before a release, where it finds the features without
 a scene and builds them with helper agents.
