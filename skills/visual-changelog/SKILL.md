@@ -1,6 +1,6 @@
 ---
 name: visual-changelog
-version: 1.1.0
+version: 1.2.0
 description: >
   Turn a React app's release notes into an animated "What's new": every new feature gets a short
   looping faux-UI scene of itself (built with the stageshow skill), shown in an in-app What's new
@@ -55,7 +55,11 @@ Copy from `templates/` and adapt; never paste a template unread.
    highlight per note with a `demo`. `feature-tiles.tsx` is the card every surface shares: a soft
    grey tile, no border, the feature's name in bold running into its description, and
    `FeatureTileGrid` lays tiles in rows that alternate a smaller and a larger count, words on top
-   (scene fading out at the foot) in the rows with fewer tiles. `release-list.tsx` renders each
+   (scene fading out at the foot) in the rows with fewer tiles. A tile shows two lines of its note; a
+   longer note gets **Read more**, which morphs the tile (a view transition, `feature-tiles.css`)
+   into a full-width tile with the whole note and a bigger scene, its neighbours sliding to make
+   room; **Show less** morphs it back. Not an accordion: the tile itself grows. In the carousel the
+   tile keeps its size, the scene shrinks and the note scrolls. `release-list.tsx` renders each
    week's tiles (rows of one and two) above its New / Improved / Fixed lists. Load the list lazily
    from the What's new dialog (`lazy(() => import(...))` inside a `Suspense`), in a scroll area.
    The templates import shadcn parts from `@/components/ui` and icons from `lucide-react`: point

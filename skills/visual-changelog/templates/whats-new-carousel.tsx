@@ -10,7 +10,7 @@ import { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-import { FeatureTile } from './feature-tiles';
+import { FeatureTile, morph, useMorphScope } from './feature-tiles';
 import { FRAGMENTS } from './highlights';
 import { fragmentWeeks } from './releases';
 
@@ -36,8 +36,13 @@ export type WhatsNewCarouselProps = {
 export default function WhatsNewCarousel({ since, onSeeAll, onDone }: WhatsNewCarouselProps) {
   const [slides] = useState(() => newHighlights(since));
   const [index, setIndex] = useState(0);
+  const [open, setOpen] = useState<string | null>(null);
+  const scope = useMorphScope();
   const last = slides.length - 1;
-  const go = (next: number) => setIndex(Math.max(0, Math.min(last, next)));
+  const go = (next: number) => {
+    setOpen(null);
+    setIndex(Math.max(0, Math.min(last, next)));
+  };
 
   return (
     <div
@@ -70,7 +75,16 @@ export default function WhatsNewCarousel({ since, onSeeAll, onDone }: WhatsNewCa
               aria-hidden={i !== index}
               inert={i !== index}
             >
-              <FeatureTile highlight={highlight} fullNote className="h-[440px]" />
+              <FeatureTile
+                highlight={highlight}
+                scope={scope}
+                keepSize
+                expanded={open === highlight.key}
+                onToggle={() =>
+                  morph(() => setOpen((was) => (was === highlight.key ? null : highlight.key)))
+                }
+                className="h-[440px]"
+              />
             </div>
           ))}
         </div>
